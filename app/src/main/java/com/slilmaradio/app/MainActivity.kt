@@ -306,10 +306,10 @@ private class WaveformView(context: android.content.Context) : View(context) {
         for (i in 0 until bars) {
             val x = step * (i + 1)
             val envelope = 0.22f + 0.78f * kotlin.math.abs(
-                kotlin.math.sin(i * 0.19 + phase * if (playing) 1.0 else 0.0)
+                kotlin.math.sin(i * 0.19 + phase.toDouble() * if (playing) 1.0 else 0.0)
             )
             val variation = 0.35f + 0.65f * kotlin.math.abs(kotlin.math.sin(i * 0.47))
-            val amplitude = (height * 0.43f * envelope * variation).coerceAtLeast(height * 0.035f)
+            val amplitude = (height.toFloat() * 0.43f * envelope * variation).coerceAtLeast(height.toFloat() * 0.035f)
             canvas.drawLine(x, centerY - amplitude, x, centerY + amplitude, paint)
         }
     }
